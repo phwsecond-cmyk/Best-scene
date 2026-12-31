@@ -169,6 +169,7 @@ html.big{overflow:hidden}
         <div class="row" style="margin-top:10px"><button id="exp">백업 파일 받기</button><button id="impBtn">백업 불러오기</button><input id="imp" type="file" accept=".json,application/json" hidden></div>
       </details>
     </section>
+    <p class="dim" style="margin-top:20px">버전 6</p>
   </main>
 </div>
 <div id="toast" role="status" hidden><span></span><button hidden>되돌리기</button></div>
@@ -245,7 +246,7 @@ $('keep').onclick=()=>{const q=queue[pos],c=q&&clips.find(c=>c.id===q.id);if(!c)
 /* 크게 보기: 아이폰은 전체 화면 기능이 없어 화면을 덮는 방식으로 하고, 되는 기기에서는 전체 화면도 함께 켠다 */
 let big=false,turn=true,backY=0;
 function fit(){const s=document.querySelector('.stage'),tall=innerHeight>innerWidth&&innerWidth<=600,rot=big&&tall&&turn;
-  document.documentElement.classList.toggle('big',big);s.classList.toggle('big',big);s.classList.toggle('rot',rot);s.classList.toggle('side',rot||big&&!tall&&innerHeight<=560);
+  document.documentElement.classList.toggle('big',big);s.classList.toggle('big',big);s.classList.toggle('rot',rot);s.classList.toggle('side',rot||big&&innerWidth>innerHeight);
   $('turn').hidden=!(big&&tall);$('turn').textContent=turn?'세로로':'가로로';$('big').textContent=big?'닫기':'크게';$('big').setAttribute('aria-label',big?'크게 보기 닫기':'크게 보기')}
 function setBig(on){if(on===big)return;if(on){backY=scrollY;turn=true}big=on;fit();const h=document.documentElement;
   if(on){if(h.requestFullscreen)h.requestFullscreen().then(()=>{if(innerWidth<=600&&screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(()=>{})}
